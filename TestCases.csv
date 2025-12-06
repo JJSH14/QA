@@ -1,0 +1,27 @@
+Test Case ID,Method / Feature,Preconditions,Inputs,Expected Result,Type
+TC-01,Constructor (valid),None,"productId=A1, location=L1, onHand=10, threshold=5, capacity=20",Object created successfully,Normal
+TC-02,Constructor (null productId),None,productId=null,IllegalArgumentException,Error
+TC-03,Constructor (empty location),None,location=,IllegalArgumentException,Error
+TC-04,Constructor (negative onHand),None,onHand=-5,IllegalArgumentException,Error
+TC-05,Constructor (negative threshold),None,threshold=-1,IllegalArgumentException,Error
+TC-06,Constructor (zero capacity),None,capacity=0,IllegalArgumentException,Error
+TC-07,addStock (valid),onHand=50,add=20,onHand=70,Normal
+TC-08,addStock beyond capacity,"onHand=50, capacity=100",add=500,IllegalStateException,Error
+TC-09,addStock invalid input,onHand=50,add=0 or add=-5,IllegalArgumentException,Error
+TC-10,reserve valid,onHand=50,reserve=15,reserved=15,Normal
+TC-11,reserve too much,onHand=50,reserve=1000,IllegalStateException,Error
+TC-12,releaseReservation valid,reserved=20,release=10,reserved=10,Normal
+TC-13,releaseReservation too much,reserved=10,release=20,IllegalStateException,Error
+TC-14,shipReserved valid,"reserved=20, onHand=50",ship=10,"reserved=10, onHand=40",Normal
+TC-15,shipReserved too much,reserved=5,ship=10,IllegalStateException,Error
+TC-16,removeDamaged valid,onHand=50,remove=10,onHand=40,Normal
+TC-17,removeDamaged zero,onHand=50,remove=0,IllegalArgumentException,Error
+TC-18,removeDamaged too much,onHand=50,remove=999,IllegalStateException,Error
+TC-19,isReorderNeeded = true,onHand drops below threshold,onHand=5,TRUE,Boundary
+TC-20,isReorderNeeded = false,onHand>=threshold,onHand=50,FALSE,Normal
+TC-21,updateReorderThreshold valid,threshold=10,newThreshold=8,threshold updated,Normal
+TC-22,updateReorderThreshold invalid,threshold=10,newThreshold=-1,IllegalArgumentException,Error
+TC-23,updateMaxCapacity valid,capacity=100,newCapacity=150,capacity updated,Normal
+TC-24,updateMaxCapacity invalid,None,newCapacity=0,IllegalArgumentException,Error
+TC-25,Timeout Test,None,None,Executes under 1 second,Special
+TC-26,Disabled Test,None,None,Skipped (Disabled),Special
